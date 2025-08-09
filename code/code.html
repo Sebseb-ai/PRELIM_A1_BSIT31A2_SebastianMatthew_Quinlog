@@ -1,0 +1,121 @@
+@model dynamic
+@using PRELIM_A1.Models
+
+@{
+    ViewBag.Title = "Student List";
+    
+    // Create a list of students
+    var students = new List<Student>
+    {
+        new Student("John", "Doe") 
+        { 
+            Title = "Mr.", 
+            Course = "BSIT", 
+            Section = "31A1", 
+            Birthday = new DateTime(2000, 5, 15) 
+        },
+        new Student("Jane", "Smith") 
+        { 
+            Title = "Ms.", 
+            Course = "BSCS", 
+            Section = "31B2", 
+            Birthday = new DateTime(1999, 8, 22),
+            Gender = Gender.Female
+        },
+        new Student("Alice", "Johnson") 
+        { 
+            Title = "Dr.", 
+            Course = "BSIS", 
+            Section = "31C3", 
+            Birthday = new DateTime(2001, 3, 10),
+            Gender = Gender.Female
+        },
+        new Student("Bob", "Williams") 
+        { 
+            Title = "Prof.", 
+            Course = "BSIT", 
+            Section = "31A2", 
+            Birthday = new DateTime(1998, 11, 5),
+            Gender = Gender.Male
+        },
+        new Student("Charlie", "Brown") 
+        { 
+            Title = "Mr.", 
+            Course = "BSCS", 
+            Section = "31B1", 
+            Birthday = new DateTime(2002, 7, 30),
+            Gender = Gender.Male
+        },
+        new Student("Diana", "Miller") 
+        { 
+            Title = "Ms.", 
+            Course = "BSIS", 
+            Section = "31C2", 
+            Birthday = new DateTime(2000, 1, 18),
+            Gender = Gender.Female
+        },
+        new Student("Edward", "Davis") 
+        { 
+            Title = "Mr.", 
+            Course = "BSIT", 
+            Section = "31A3", 
+            Birthday = new DateTime(1999, 9, 25),
+            Gender = Gender.Male
+        },
+        new Student("Fiona", "Garcia") 
+        { 
+            Title = "Ms.", 
+            Course = "BSCS", 
+            Section = "31B3", 
+            Birthday = new DateTime(2001, 4, 12),
+            Gender = Gender.Female
+        },
+        new Student("George", "Rodriguez") 
+        { 
+            Title = "Mr.", 
+            Course = "BSIS", 
+            Section = "31C1", 
+            Birthday = new DateTime(1998, 12, 8),
+            Gender = Gender.Male
+        },
+        new Student("Hannah", "Martinez") 
+        { 
+            Title = "Ms.", 
+            Course = "BSIT", 
+            Section = "31A4", 
+            Birthday = new DateTime(2002, 2, 28),
+            Gender = Gender.Female
+        }
+    };
+
+    // Set gender for the first student (John Doe) who was left as Unknown
+    students[0].SetGender(Gender.Male);
+}
+
+<h2>Student List</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Full Name</th>
+            <th>Gender</th>
+            <th>Course</th>
+            <th>Section</th>
+            <th>Birthday</th>
+            <th>Age</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var student in students)
+        {
+            <tr>
+                <td>@student.FullName</td>
+                <td>@student.Gender</td>
+                <td>@student.Course</td>
+                <td>@student.Section</td>
+                <td>@student.Birthday.ToString("MMMM dd, yyyy")</td>
+                <td>@student.Age</td>
+            </tr>
+        }
+    </tbody>
+</table>

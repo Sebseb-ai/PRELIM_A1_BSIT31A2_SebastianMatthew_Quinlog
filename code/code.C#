@@ -1,0 +1,65 @@
+// Models/Student.cs
+using System;
+
+namespace PRELIM_A1.Models
+{
+    public enum Gender
+    {
+        Unknown,
+        Male,
+        Female
+    }
+
+    public class Student
+    {
+        // Properties
+        public string FirstName { get; private set; }
+        public string LastName { get; private set; }
+        public string Title { get; set; }
+        public string Course { get; set; }
+        public string Section { get; set; }
+        public DateTime Birthday { get; set; }
+        public Gender Gender { get; private set; } = Gender.Unknown;
+
+        // Constructors
+        public Student()
+        {
+            // Default constructor with default values
+            FirstName = "Unknown";
+            LastName = "Student";
+            Title = "";
+            Course = "Undecided";
+            Section = "X";
+            Birthday = DateTime.Now.AddYears(-18); // Default to 18 years old
+        }
+
+        public Student(string firstName, string lastName)
+        {
+            FirstName = firstName;
+            LastName = lastName;
+            Title = "";
+            Course = "Undecided";
+            Section = "X";
+            Birthday = DateTime.Now.AddYears(-18);
+        }
+
+        // Methods
+        public void SetFirstName(string firstName) => FirstName = firstName;
+        public void SetLastName(string lastName) => LastName = lastName;
+        public void SetGender(Gender gender) => Gender = gender;
+
+        // Computed properties
+        public string FullName => $"{Title} {FirstName} {LastName}".Trim();
+        
+        public int Age
+        {
+            get
+            {
+                var today = DateTime.Today;
+                var age = today.Year - Birthday.Year;
+                if (Birthday.Date > today.AddYears(-age)) age--;
+                return age;
+            }
+        }
+    }
+}
